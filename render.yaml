@@ -1,0 +1,18 @@
+# Render Blueprint — deploys the backend as a web service.
+# In Render: New + → Blueprint → connect this repo. Then add the env vars below.
+services:
+  - type: web
+    name: submanager-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false   # paste your Neon connection string in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false   # paste your Vercel frontend URL in the dashboard

@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; background: #f4f2ee; color: #15161c; -webkit-font-smoothing: antialiased; }
+input::placeholder { color: #c2c8cf; }
+input:focus { border-color: #ff5c39 !important; background: #fff !important; }
+
+.row:hover { background: #f7f5f1; }
+.ibtn:hover { background: #f1efea !important; color: #15161c !important; }
+.cat:hover { background: #f7f5f1 !important; }
+
+.rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.9); opacity: .6; } }
+
+button:disabled { opacity: .55; cursor: not-allowed !important; }
+
+@media (max-width: 720px) {
+  [style*="1.4fr"], [style*="1fr 210px"], [style*="1fr 1fr"] { grid-template-columns: 1fr !important; }
+}
+@media (prefers-reduced-motion: reduce) { .rise, .pop, .pulse { animation: none !important; } }
